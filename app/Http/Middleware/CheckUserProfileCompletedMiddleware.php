@@ -19,11 +19,9 @@ class CheckUserProfileCompletedMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-
-        $data=Auth::user()->data;
-        $payment = Payment::where('user_id',Auth::user()->id)->where("type", PaymentTypeEnum::Assessment)->latest()->first();
-        if ($payment && ($payment->status->value == 'f' || $payment->status->value == 'p')) {
-            return to_route('assessments.cancel');
+        $userCode = Auth::user()->access_code;
+        if (!$userCode) {
+            return to_route('access-code');
         }
         
         

@@ -22,6 +22,12 @@ module.exports = {
       },
     },
     extend: {
+      height:{
+        '70vh':'70vh',
+        '60vh':'60vh',
+        '50vh':'50vh',
+        '40vh':'40vh'
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

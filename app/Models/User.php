@@ -36,6 +36,7 @@ class User extends Authenticatable implements FilamentUser
         'country_id',
         'birthday',
         'active_status',
+        'access_code',
         'data',
         'data->profile_completed',
         "data->work_experiences",
@@ -56,6 +57,7 @@ class User extends Authenticatable implements FilamentUser
         "data->what_to_do",
         "data->personal_goals",
         "data->professional_certificate",
+        
 
     ];
 

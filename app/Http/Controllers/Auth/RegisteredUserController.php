@@ -9,6 +9,7 @@ use App\Models\Country;
 use App\Models\Industry;
 use App\Models\Language;
 use App\Models\User;
+use App\Models\AccessCode;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,12 +18,14 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Inertia\Inertia;
 use Inertia\Response;
+use Illuminate\Support\Facades\Validator;
 
 class RegisteredUserController extends Controller
 {
     /**
      * Display the registration view.
      */
+
     public function create(): Response
     {
         $countries=Country::all(["code" , "name" ,"id"]);
@@ -48,7 +51,6 @@ class RegisteredUserController extends Controller
             'role_id'=>["integer" , "numeric" , "min:2" , "max:3"],
         ]);
 
-
         $user = User::create([
             "name" => $request->first_name . " " . $request->last_name,
             'first_name' => $request->first_name,
@@ -67,13 +69,92 @@ class RegisteredUserController extends Controller
 
 
         event(new Registered($user));
+        Auth::login($user);
 
+        // $assessment = Auth::attempt($user->only('email','password'));
+        
+        // if(empty($assessment) && $assessment == null){
+        //     return Inertia::render('AccessCode'); 
+        // }
         //Auth::login($user);
-
+        return redirect()->route('access-code');
         //return Inertia::location(route('assessments.pay'));
-        return Inertia::location(route('assessments.pay', ['id' => $user->id]));
+        // return Inertia::location(route('assessments.pay', ['id' => $user->id]));
+        
     }
 
+    public function storeAccessCode(Request $request)
+    {
+   
+        $validator = Validator::make($request->all(), [
+            'accessCode' => 'required|exists:access_codes,code', 
+        ]);
+ 
+        if ($validator->fails()) {
+            return Inertia::render('AccessCode', [
+                'errors' => $validator->errors()->toArray(),
+                'accessCode' => $request->accessCode, // Preserve the input value for the user
+            ]);
+        }
+
+        $accessCode = AccessCode::where('code', $request->accessCode)->first();
+
+        if($accessCode){
+            if($accessCode->already_used < $accessCode->max_use){
+
+                $accessCode->already_used += 1;
+                $accessCode->save();
+
+                $users = Auth::user();
+                
+                $users->update([
+                    "data->profile_completed"=> 1,
+                    "active_status"=> 1,
+                    'access_code' => $request->accessCode
+                ]);
+
+                return to_route("assessments.before");
+
+                // return Inertia::render('assessments.before');
+
+
+            }else{
+                
+                // $accessCode->already_used = null;
+                // return $this->errorMessage('Usage limit exceeded. Please try again later.');
+                
+                return Inertia::render('AccessCode',['error'=>'Usage limit exceeded. Please try again later.',
+                'accessCode'=>$request->accessCode]);
+
+
+                // return redirect()->back()->withErrors(['accessCode' => 'usage limit exceeded'])->withInput();
+                // $accessCode->save();
+            }
+        }
+        // return redirect()->back()->withErrors(['accessCode' => 'Invalid access code'])->withInput();
+        // return $this->errorMessage(null, 'Invalid access code.');
+        return Inertia::render('AccessCode',['error'=>'Invalid access code',
+        'accessCode'=>$request->accessCode]);
+        // return Inertia::render('AccessCode',['accessCode' => 'Invalid access code']);
+
+        // return Inertia::render('AccessCode');
+
+    }
+
+    protected function errorMessage($validator = null, $message = null)
+    {
+        $errorMessages = [];
+        
+        if ($validator) {
+            $errorMessages = $validator->errors()->toArray();
+        } else {
+            $errorMessages['accessCode'] = $message;
+        }
+
+        return Inertia::render('AccessCode', [
+            'errors' => $errorMessages,
+        ]);
+    }
 
     public function dashboard()
     {

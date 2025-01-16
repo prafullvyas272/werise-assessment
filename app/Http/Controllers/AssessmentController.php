@@ -30,13 +30,9 @@ class AssessmentController extends Controller
     public function create()
     {
 
-        $payment= Auth::user()->payments()->where("type" , PaymentTypeEnum::Assessment)
-            ->where("status" , PaymentsStatusEnum::Successful)
-            ->count();
-
         $assessment= Auth::user()->assessments()->count();
 
-        if (!$payment || $assessment)
+        if ($assessment)
             return to_route("dashboard");
 
         return Inertia::render("Assessments/AssessmentQuestions");

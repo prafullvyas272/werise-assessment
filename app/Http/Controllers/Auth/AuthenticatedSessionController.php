@@ -36,7 +36,7 @@ class AuthenticatedSessionController extends Controller
         $assessment = Auth::user()->assessments()->latest()->first();
 
         if(Auth::user()->active_status == 0){
-            return redirect()->intended(route('assessments.cancel'));    
+            return redirect()->intended(route('access-code'));    
         }
         
         if(empty($assessment) && $assessment == null){
@@ -44,7 +44,8 @@ class AuthenticatedSessionController extends Controller
         }
 
         //return redirect()->intended(route('profile.me', absolute: false));
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route('assessments.mine', absolute: false));
+        
     }
 
     /**

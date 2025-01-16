@@ -19,6 +19,7 @@ use App\Http\Controllers\BrevoAPIController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 use Laravel\Cashier\Cashier;
 
 
@@ -32,12 +33,15 @@ require __DIR__.'/auth.php';
  */
 
 // Route::view("/" , "Homepage")->name("homepage");
-Route::get("/", function(){
-    $events = Event::get()->map(function ($event) {
-        $event->image_url = asset('storage/' . $event->image);
-        return $event;
-    });
-    return view("Homepage",compact('events'));
+// Route::get("/", function(){
+//     $events = Event::get()->map(function ($event) {
+//         $event->image_url = asset('storage/' . $event->image);
+//         return $event;
+//     });
+//     return view("Homepage",compact('events'));
+// })->name("homepage");
+Route::get("/",function (){
+    return Inertia::render('homePage');
 })->name("homepage");
 Route::view("/about-us" , "AboutUs")->name("about-us");
 Route::view("/why-choose-us" , "WhyChooseUs")->name("why-choose-us");
@@ -50,6 +54,12 @@ Route::get("/complate-coach-user" , [CoachUserController::class , "complateCoach
 Route::view("/privacy" , "privacy")->name("privacy");
 Route::view("/terms" , "terms")->name("terms");
 Route::view("/cookies" , "cookies")->name("cookies");
+
+Route::post('/redeem-access', function () {
+    return Inertia::render('AccessCode', [
+        'message' => 'This is a message passed from the backend.',
+    ]);
+});
 
 Route::get("/assessments/pay/{id}" , [PaymentController::class , "create"])->name("assessments.pay");
 Route::get("/assessments/success" , [PaymentController::class , "paymentSuccess"])->name("assessments.success");
@@ -125,7 +135,7 @@ Route::post('/create-meeting', [ZoomController::class, 'createMeeting']);
 Route::middleware(["auth", \App\Http\Middleware\CheckUserProfileCompletedMiddleware::class])->group(function (){
     Route::get('/profile/information', [ProfileController::class, 'information'])->name('profile.information');
 });
-
+Route::inertia("access-code","AccessCode")->name("access-code");
 //,
 Route::middleware(["auth", \App\Http\Middleware\CheckAssessmentAvailableMiddleware::class , \App\Http\Middleware\CheckUserProfileCompletedMiddleware::class])->group(function () {
 
@@ -177,6 +187,7 @@ Route::get("/assessments/endpoints/data" , [AssessmentController::class , "data"
 
 Route::get("/assessment" , [EventController::class , "index"])->name("assessment.public");
 Route::get('/event/{id}', [EventController::class, 'show'])->name('events.show');
+Route::post('submit-access-code',[RegisteredUserController::class,'storeAccessCode'])->name('save.access-code');
 
 /**
  * page for our team

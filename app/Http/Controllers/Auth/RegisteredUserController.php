@@ -101,7 +101,7 @@ class RegisteredUserController extends Controller
         // Check if the access code exists
         if (!$accessCode) {
             return Inertia::render('AccessCode', [
-                'error' => 'Access code not found.',
+                'errors' => ['accessCode' => ['Access code not found.']],
                 'accessCode' => $request->accessCode,
             ]);
         }
@@ -109,7 +109,7 @@ class RegisteredUserController extends Controller
         // Check if the access code is active
         if ($accessCode->status !== 'active') {
             return Inertia::render('AccessCode', [
-                'error' => 'Access code is inactive.',
+                'errors' => ['accessCode' => ['Access code is inactive.']],
                 'accessCode' => $request->accessCode,
             ]);
         }
@@ -117,7 +117,7 @@ class RegisteredUserController extends Controller
         // Check if the access code has expired
         if ($accessCode->expire_date && $accessCode->expire_date < now()->toDateString()) {
             return Inertia::render('AccessCode', [
-                'error' => 'Access code has expired.',
+                'errors' => ['accessCode' => ['Access code has expired.']],
                 'accessCode' => $request->accessCode,
             ]);
         }
@@ -125,7 +125,7 @@ class RegisteredUserController extends Controller
         // Check if the usage limit is exceeded
         if ($accessCode->already_used >= $accessCode->max_use) {
             return Inertia::render('AccessCode', [
-                'error' => 'Usage limit exceeded. Please try again later.',
+                'errors' => ['accessCode' => ['Usage limit exceeded. Please try again later.']],
                 'accessCode' => $request->accessCode,
             ]);
         }

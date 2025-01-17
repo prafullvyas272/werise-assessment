@@ -4,10 +4,6 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import InputField from "@/Components/InputField.vue";
 
-import { usePage } from '@inertiajs/vue3';
-import { ref } from 'vue';
-
-const { props } = usePage();
 
 defineProps({
    error: { type: String, default: '' },
@@ -23,9 +19,6 @@ const submit = () => {
         onFinish: () => form.reset('accessCode'),
     });
 };
-
-const errors = ref(props.error || {});
-console.log(props.accessCode,'dasdghg');
 
 </script>
 
@@ -58,10 +51,7 @@ console.log(props.accessCode,'dasdghg');
                         placeholder="Access Code"
                     />
 
-                    <!-- Show error for accessCode if present -->
-                    <!-- <InputError class="mt-2" :message="form.errors.accessCode" /> -->
-                    <!-- <InputError v-if="errors.accessCode" class="mt-2" :message="errors.accessCode" /> -->
-                    <InputError v-if="errors.accessCode" class="mt-2" :message="errors.errors" />
+                    <InputError v-if="form.errors.accessCode" class="mt-2" :message="form.errors.accessCode[0]" />
                 </div>
 
                 <div class="flex items-center justify-center mt-4">

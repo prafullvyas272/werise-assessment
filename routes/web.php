@@ -184,6 +184,7 @@ Route::middleware(["auth", \App\Http\Middleware\CheckAssessmentAvailableMiddlewa
 
 
 Route::get("/assessments/endpoints/data" , [AssessmentController::class , "data"])->name("assessments.data");
+Route::post("/assessments/sendmail" , [AssessmentController::class , "SendCreateMail"])->name("assessments.sendmail");
 
 Route::get("/assessment" , [EventController::class , "index"])->name("assessment.public");
 Route::get('/event/{id}', [EventController::class, 'show'])->name('events.show');

@@ -857,6 +857,7 @@ export default {
                 }
             });
             if(!this.isError){
+                axios.post('/assessments/sendmail');
                 axios.post("https://todai.blueskythinkingtesting.com/unify-test/api/assessment", {
                 email: this.$page.props.auth.user.email,
                 answers: this.answers

@@ -6,6 +6,7 @@ use App\Enums\PaymentsStatusEnum;
 use App\Enums\PaymentTypeEnum;
 use App\Http\Requests\StoreAssessmentRequest;
 use App\Http\Requests\UpdateAssessmentRequest;
+use App\Mail\AssessmentCreateMail;
 use App\Models\Assessment;
 use App\Models\User;
 use Illuminate\Auth\Middleware\AuthenticateWithBasicAuth;
@@ -13,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Mail;
 
 class AssessmentController extends Controller
 {
@@ -36,6 +38,24 @@ class AssessmentController extends Controller
             return to_route("dashboard");
 
         return Inertia::render("Assessments/AssessmentQuestions");
+    }
+
+    public function SendCreateMail(Request $request){
+
+        $user = Auth::user();
+
+        // Mail::to('ADMIN_USER_EMAIL')->send(new AssessmentCreate($user));
+
+        // return response()->json(['message' => 'Send mail Suucessfully'], 200);
+        $adminEmail = env('ADMIN_USER_EMAIL'); 
+
+        if (!$adminEmail) {
+            return response()->json(['message' => 'Admin email is not set in the .env file'], 500);
+        }
+
+        Mail::to($adminEmail)->send(new AssessmentCreateMail($user));
+
+        return response()->json(['message' => 'Mail sent successfully'], 200);
     }
 
     /**
@@ -97,7 +117,7 @@ class AssessmentController extends Controller
 
     public function single(string $type)
     {
-
+ 
         try {
             $assessment = Auth::user()->assessments()->latest()->first();
             if (empty($assessment)){

@@ -120,10 +120,14 @@ onMounted(() => {
     <Head title="Register" />
 
     <div class=" absolute top-0 left-10 w-1/4">
-        <img class="w-32 h-auto   mt-2" src="/images/img_1.png" alt="">
-        <!-- <img class="w-32 mt-2" src="/images/img_2.png" alt=""> -->
+        <img class="w-32 h-auto mt-2" src="/images/logo.png" alt="">
+        <div class="">
+            <h4 class="font-extrabold ms-6">Powered By</h4>
+            <div class="ms-4">
+                <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
+            </div>
+        </div>
     </div>
-    <img src="/images/new_guy.png"  alt="" class="absolute bottom-0 right-0 max-h-[600px] new-guy-image">
 
 
     <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900 bg-[url('/images/signup_bg.jpg')] bg-cover bg-no-repeat">

@@ -33,15 +33,13 @@ const submit = () => {
 
 <template>
     <div class=" absolute top-0 left-10 w-1/4">
-        <img class="w-32 h-auto   mt-2" src="/images/logo.png" alt="">
-        <!-- <img class="w-32 mt-2" src="/images/img_2.png" alt=""> -->
-         <div class="">
-            <h4 class="font-extrabold ms-2" > Powered By</h4>
-                <div class="">
-                    <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
-                </div>
-         </div>
-         
+        <img class="w-32 h-auto mt-2" src="/images/logo.png" alt="">
+        <div class="">
+            <h4 class="font-extrabold ms-6">Powered By</h4>
+            <div class="ms-4">
+                <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
+            </div>
+        </div>
     </div>
 
     <!-- <img src="/images/new_guy.png"  alt="" class="new-guy-image absolute bottom-0 right-0 max-h-[600px] "> -->

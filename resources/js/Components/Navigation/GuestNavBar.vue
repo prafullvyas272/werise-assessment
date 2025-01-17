@@ -4,7 +4,7 @@
     <div class="w-full bg-gradient-to-r from-[#DDB7FF] via-[#FFD7F5] via-[#FFF8E3] to-[#FF83DF] px-10 flex flex-row fixed top-0 z-10">
         <div class="w-1/6">
             <Link :href="route('profile.me')">
-                <img src="/images/UNIFY-LOGO-VARIATIONS.png" class="max-h-20" alt="">
+                    <img class="w-32 h-28 mt-2" src="/images/logo.png" alt="">
             </Link>
         </div>
         <div class="w-3/6" v-if="$page.props.auth.user">
@@ -18,9 +18,12 @@
                     </svg> -->
                 </li>
                 <li>
-                    <!-- <svg width="30" height="23" viewBox="0 0 30 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M27.1875 0.5C28.7109 0.5 30 1.78906 30 3.3125C30 4.25 29.5312 5.07031 28.8281 5.59766L16.1133 15.1484C15.4102 15.6758 14.5312 15.6758 13.8281 15.1484L1.11328 5.59766C0.410156 5.07031 0 4.25 0 3.3125C0 1.78906 1.23047 0.5 2.8125 0.5H27.1875ZM12.7148 16.6719C14.0625 17.668 15.8789 17.668 17.2266 16.6719L30 7.0625V19.25C30 21.3594 28.3008 23 26.25 23H3.75C1.64062 23 0 21.3594 0 19.25V7.0625L12.7148 16.6719Z" fill="white"/>
-                </svg> -->
+                    <div class="">
+                        <h4 class="font-extrabold ms-6">Powered By</h4>
+                        <div class="ms-4">
+                            <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
+                        </div>
+                    </div>
                 </li>
                 <li v-if="this.$page.props.auth.user.role_id==2 || $page.props.auth.user.role_id===1 ">
                     <Link :href="route('calendar')">
@@ -31,14 +34,6 @@
                 </li>
                 <li>
                     <DropdownMenu>
-                        <DropdownMenuTrigger>
-                            <div class="rounded-full">
-                                <svg width="28" height="31" viewBox="0 0 28 31" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M16 2.625V3.79688C20.2773 4.67578 23.5 8.42578 23.5 12.9375V14.0508C23.5 16.8047 24.4961 19.5 26.3125 21.5508L26.7227 22.0195C27.25 22.6055 27.3672 23.3672 27.0742 24.0703C26.7812 24.7148 26.0781 25.125 25.375 25.125H2.875C2.11328 25.125 1.41016 24.7148 1.11719 24.0703C0.824219 23.3672 0.941406 22.6055 1.46875 22.0195L1.87891 21.5508C3.69531 19.5 4.75 16.8047 4.75 14.0508V12.9375C4.75 8.42578 7.91406 4.67578 12.25 3.79688V2.625C12.25 1.62891 13.0703 0.75 14.125 0.75C15.1211 0.75 16 1.62891 16 2.625ZM14.125 30.75C13.1289 30.75 12.1328 30.3984 11.4297 29.6953C10.7266 28.9922 10.375 27.9961 10.375 27H17.875C17.875 27.9961 17.4648 28.9922 16.7617 29.6953C16.0586 30.3984 15.0625 30.75 14.125 30.75Z" fill="white"/>
-                                <circle v-if="this.$page.props.proposals?.length >0 || this.$page.props.sessions?.length > 0" cx="23" cy="6" r="5" fill="#FB23C4"/>
-                                </svg>
-                            </div>
-                        </DropdownMenuTrigger>
                         <DropdownMenuContent class="px-0">
                             <DropdownMenuItem class="min-h-[60px] border-b-2 border-gray-300 rounded-none" v-for="proposal in this.$page.props.proposals">
                                 <Link :href="route('proposals.show' , proposal.id)"> New <b>Proposal</b> From {{proposal.student.first_name}} {{proposal.student.last_name}}</Link>

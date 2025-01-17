@@ -25,7 +25,7 @@ const submit = () => {
 };
 
 const errors = ref(props.error || {});
-console.log(errors,'dasdghg');
+console.log(props.accessCode,'dasdghg');
 
 </script>
 
@@ -33,8 +33,8 @@ console.log(errors,'dasdghg');
     <div class=" absolute top-0 left-10 w-1/4">
         <img class="w-32 h-auto mt-2" src="/images/logo.png" alt="">
         <div class="">
-            <h4 class="font-extrabold ms-2">Powered By</h4>
-            <div class="">
+            <h4 class="font-extrabold ms-6">Powered By</h4>
+            <div class="ms-4">
                 <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
             </div>
         </div>

@@ -4,7 +4,7 @@
     <div class="w-full bg-gradient-to-r from-[#DDB7FF] via-[#FFD7F5] via-[#FFF8E3] to-[#FF83DF] px-10 flex flex-row fixed top-0 z-10">
         <div class="w-1/6">
             <Link :href="route('dashboard')">
-                <img src="/images/UNIFY-LOGO-VARIATIONS.png" class="max-h-20" alt="">
+                <img class="w-32 h-20 mt-2" src="/images/logo.png" alt="">
             </Link>
         </div>
         <div class="w-3/6" v-if="$page.props.auth.user">
@@ -35,6 +35,12 @@
         <div class="w-2/6" v-if="$page.props.auth.user">
             <ul class="flex-row flex h-full items-center justify-evenly">
                 <li>
+                    <div class="">
+                        <h4 class="font-extrabold ms-6">Powered By</h4>
+                        <div class="ms-4">
+                            <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
+                        </div>
+                    </div>
                     <!-- <svg width="19" height="27" viewBox="0 0 19 27" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M11.9531 0.683594C15.7031 0.683594 18.75 3.67188 18.75 7.42188C18.75 10 17.2852 12.3438 15 13.5156L10.3125 16.2695V17.5C10.3125 18.5547 9.43359 19.375 8.4375 19.375C7.38281 19.375 6.5625 18.5547 6.5625 17.5V15.1562C6.5625 14.5117 6.85547 13.9258 7.44141 13.5742L13.1836 10.2344C14.3555 9.64844 15 8.59375 15 7.42188C15 5.78125 13.5938 4.43359 11.9531 4.43359H5.625C4.57031 4.43359 3.75 5.25391 3.75 6.30859C3.75 7.24609 2.87109 8.125 1.875 8.125C0.820312 8.125 0 7.30469 0 6.30859C0 3.20312 2.51953 0.683594 5.625 0.683594H11.9531ZM8.4375 22.1875C9.72656 22.1875 10.7812 23.3008 10.7812 24.5312C10.7812 25.8203 9.72656 26.875 8.4375 26.875C7.08984 26.875 6.09375 25.8789 6.09375 24.5312C6.09375 23.2422 7.08984 22.1875 8.4375 22.1875Z" fill="white"/>
                     </svg> -->

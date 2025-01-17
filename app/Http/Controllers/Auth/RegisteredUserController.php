@@ -85,61 +85,66 @@ class RegisteredUserController extends Controller
 
     public function storeAccessCode(Request $request)
     {
-   
         $validator = Validator::make($request->all(), [
-            'accessCode' => 'required|exists:access_codes,code', 
+            'accessCode' => 'required|exists:access_codes,code',
         ]);
- 
+
         if ($validator->fails()) {
             return Inertia::render('AccessCode', [
                 'errors' => $validator->errors()->toArray(),
-                'accessCode' => $request->accessCode, // Preserve the input value for the user
+                'accessCode' => $request->accessCode,
             ]);
         }
 
         $accessCode = AccessCode::where('code', $request->accessCode)->first();
 
-        if($accessCode){
-            if($accessCode->already_used < $accessCode->max_use){
-
-                $accessCode->already_used += 1;
-                $accessCode->save();
-
-                $users = Auth::user();
-                
-                $users->update([
-                    "data->profile_completed"=> 1,
-                    "active_status"=> 1,
-                    'access_code' => $request->accessCode
-                ]);
-
-                return to_route("assessments.before");
-
-                // return Inertia::render('assessments.before');
-
-
-            }else{
-                
-                // $accessCode->already_used = null;
-                // return $this->errorMessage('Usage limit exceeded. Please try again later.');
-                
-                return Inertia::render('AccessCode',['error'=>'Usage limit exceeded. Please try again later.',
-                'accessCode'=>$request->accessCode]);
-
-
-                // return redirect()->back()->withErrors(['accessCode' => 'usage limit exceeded'])->withInput();
-                // $accessCode->save();
-            }
+        // Check if the access code exists
+        if (!$accessCode) {
+            return Inertia::render('AccessCode', [
+                'error' => 'Access code not found.',
+                'accessCode' => $request->accessCode,
+            ]);
         }
-        // return redirect()->back()->withErrors(['accessCode' => 'Invalid access code'])->withInput();
-        // return $this->errorMessage(null, 'Invalid access code.');
-        return Inertia::render('AccessCode',['error'=>'Invalid access code',
-        'accessCode'=>$request->accessCode]);
-        // return Inertia::render('AccessCode',['accessCode' => 'Invalid access code']);
 
-        // return Inertia::render('AccessCode');
+        // Check if the access code is active
+        if ($accessCode->status !== 'active') {
+            return Inertia::render('AccessCode', [
+                'error' => 'Access code is inactive.',
+                'accessCode' => $request->accessCode,
+            ]);
+        }
 
+        // Check if the access code has expired
+        if ($accessCode->expire_date && $accessCode->expire_date < now()->toDateString()) {
+            return Inertia::render('AccessCode', [
+                'error' => 'Access code has expired.',
+                'accessCode' => $request->accessCode,
+            ]);
+        }
+
+        // Check if the usage limit is exceeded
+        if ($accessCode->already_used >= $accessCode->max_use) {
+            return Inertia::render('AccessCode', [
+                'error' => 'Usage limit exceeded. Please try again later.',
+                'accessCode' => $request->accessCode,
+            ]);
+        }
+
+        // Proceed to update the access code usage
+        $accessCode->already_used += 1;
+        $accessCode->save();
+
+        // Update the user's profile
+        $user = Auth::user();
+        $user->update([
+            "data->profile_completed" => 1,
+            "active_status" => 1,
+            'access_code' => $request->accessCode,
+        ]);
+
+        return to_route("assessments.before");
     }
+
 
     protected function errorMessage($validator = null, $message = null)
     {

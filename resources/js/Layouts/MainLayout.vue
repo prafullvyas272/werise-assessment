@@ -2,7 +2,8 @@
     <div class="nav-bar-mainlayout">
         <NavBar />
     </div>
-    <div class="w-full">
+    
+    <div class="w-full mt-20">
         <slot/>
     </div>
         <!-- <ChatWidget /> -->

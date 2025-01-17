@@ -81,7 +81,7 @@ class AccessCodeResource extends Resource
                 TextColumn::make('status')->label('Status'),
                 TextColumn::make('max_use')->label('Max Use'),
                 TextColumn::make('already_used')->label('Already Used'),
-                TextColumn::make('pending_use')->label('Pending Use'),
+                //TextColumn::make('pending_use')->label('Pending Use'),
                 TextColumn::make('expire_date')->label('Expire Date')->date(),
                 //TextColumn::make('created_at')->label('Created At')->dateTime(),
                 //TextColumn::make('updated_at')->label('Updated At')->dateTime(),

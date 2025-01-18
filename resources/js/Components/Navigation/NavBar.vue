@@ -36,9 +36,9 @@
             <ul class="flex-row flex h-full items-center justify-evenly">
                 <li>
                     <div class="">
-                        <h4 class="font-extrabold ms-6">Powered By</h4>
+                        <h4 class="font-extrabold ms-6 text-sm">Powered By</h4>
                         <div class="ms-4">
-                            <img class="w-12 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
+                            <img class="w-10 h-auto ms-6 mt-2" src="/images/img_1.png" alt="">
                         </div>
                     </div>
                     <!-- <svg width="19" height="27" viewBox="0 0 19 27" fill="none" xmlns="http://www.w3.org/2000/svg">

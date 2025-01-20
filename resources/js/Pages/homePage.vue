@@ -21,7 +21,7 @@
             </div>
         </div>
     </div> -->
-            <div class="h-50vh bg-white  bg-opacity-50 w-2/5 flex items-center justify-center gap-16 p-3 -mt-0">
+            <div class="h-50vh bg-opacity-50 w-2/5 flex items-center justify-center gap-16 p-3 -mt-0">
                     <Link :href="route('login')" class="auth-button bg-white flex item-center text-center justify-center text-xl font-bold font-sans w-52 p-5">
                         Existing Users Login
                     </Link>

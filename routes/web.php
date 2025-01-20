@@ -142,7 +142,7 @@ Route::middleware(["auth", \App\Http\Middleware\CheckAssessmentAvailableMiddlewa
     
     Route::resource("assessments" , AssessmentController::class)->except(["create"]);
     Route::get("/coaches/all" , [RegisteredUserController::class , "all_coaches"])->name("users.all_coaches");
-    Route::get("/dashboard" , [\App\Http\Controllers\Auth\RegisteredUserController::class , "dashboard"])->name("dashboard");
+   // Route::get("/dashboard" , [\App\Http\Controllers\Auth\RegisteredUserController::class , "dashboard"])->name("dashboard");
     Route::get("/coaches/{user}", [RegisteredUserController::class , "show_coach"])->name("users.show_coach");
     Route::get("proposals/{coach}" ,[ ProposalController::class, "create"])->name("proposals.create");
     Route::post("proposals/{coach}" ,[ ProposalController::class, "store"])->name("proposals.store");

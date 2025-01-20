@@ -15,12 +15,15 @@ class AssessmentCreateMail extends Mailable
 {
     use Queueable, SerializesModels;
     public $user;
+    public $assessmentResult;
     /**
      * Create a new message instance.
      */
-    public function __construct($user)
+    public function __construct($user, $assessmentResult)
     {
         $this->user = $user;
+        $this->assessmentResult = $assessmentResult;
+
     }
 
     /**

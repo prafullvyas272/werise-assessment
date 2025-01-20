@@ -857,13 +857,14 @@ export default {
                 }
             });
             if(!this.isError){
-                axios.post('/assessments/sendmail');
+               // axios.post('/assessments/sendmail');
                 axios.post("https://todai.blueskythinkingtesting.com/unify-assess-test/api/assessment", {
                 email: this.$page.props.auth.user.email,
                 answers: this.answers
                 }).then((response) => {
                     if (response.data.status==="Success")
                         // window.location.href="/dashboard";
+                        axios.post('/assessments/sendmail');
                         window.location.href="/reports/assessments/introduction";
                                         
                 }).catch(error=>{

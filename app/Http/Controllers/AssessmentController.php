@@ -43,6 +43,13 @@ class AssessmentController extends Controller
     public function SendCreateMail(Request $request){
 
         $user = Auth::user();
+        $user = User::with('country')->find($user->id);
+
+        // Fetch assessment result from disc_result table
+            $assessmentResult = DB::table('disc_result')
+            ->where('user', $user->email) // Assuming `user` in disc_result corresponds to the email
+            ->select('style', 'category_result') // Select relevant fields
+            ->first();
 
         // Mail::to('ADMIN_USER_EMAIL')->send(new AssessmentCreate($user));
 
@@ -53,7 +60,7 @@ class AssessmentController extends Controller
             return response()->json(['message' => 'Admin email is not set in the .env file'], 500);
         }
 
-        Mail::to($adminEmail)->send(new AssessmentCreateMail($user));
+        Mail::to($adminEmail)->send(new AssessmentCreateMail($user,$assessmentResult));
 
         return response()->json(['message' => 'Mail sent successfully'], 200);
     }

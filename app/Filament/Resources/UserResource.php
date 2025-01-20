@@ -77,13 +77,13 @@ class UserResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+           ->query(User::query()->whereNotNull('access_code')->orderByDesc('id'))
+           
             ->columns([
-                Tables\Columns\ImageColumn::make("image")
-                    ->circular(),
-
                 Tables\Columns\TextColumn::make('name'),
+                Tables\Columns\TextColumn::make('email'),
                 Tables\Columns\TextColumn::make('gender'),
-                Tables\Columns\TextColumn::make('role.name'),
+                Tables\Columns\TextColumn::make('access_code'),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make("role")

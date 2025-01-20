@@ -46,7 +46,7 @@
         
         <div class="details">
             <p><strong>Name:</strong> {{ $user->name }}</p>           
-           
+            <p><strong>Email:</strong> {{ $user->email }}</p>           
             <p><strong>Gender:</strong> {{ $user->gender }}</p>
             <p><strong>Country:</strong> {{ $user->country->name }}</p>
             <p><strong>Access Code:</strong> {{ $user->access_code }}</p>

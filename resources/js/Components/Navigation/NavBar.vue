@@ -3,9 +3,9 @@
     <Toast />
     <div class="w-full bg-gradient-to-r from-[#DDB7FF] via-[#FFD7F5] via-[#FFF8E3] to-[#FF83DF] px-10 flex flex-row fixed top-0 z-10">
         <div class="w-1/6">
-            <Link :href="route('dashboard')">
+            
                 <img class="w-32 h-20 mt-2" src="/images/logo.png" alt="">
-            </Link>
+            
         </div>
         <div class="w-3/6" v-if="$page.props.auth.user">
             <ul class="flex flex-row gap-10 h-full items-center font-bold">
@@ -17,17 +17,7 @@
                     <!-- <div :class="{ 'opacity-100': $page.url.startsWith('/reports')  }"  class="opacity-0 border-2  border-pink-600 relative -mt-2   "> </div> -->
                 </li>
 
-                <li>
-                    <Link :href="route('assessments.ai')" class="z-10 relative">
-                        Ask AI
-                    </Link>
-                </li>
-                <li>
-                    <Link :href="route('dashboard')" class="z-10 relative">
-                        My Career Map
-                    </Link>
-                    <!-- <div :class="{ 'opacity-100': $page.url.startsWith('/coaches')  }"  class="opacity-0 border-2  border-pink-600 relative -mt-2   "> </div> -->
-                </li>
+               
                 <!-- <div :class="{ 'opacity-100': $page.url.startsWith('/coaches')  }"  class="opacity-0 border-2  border-pink-600 relative -mt-2   "> </div> -->
 
             </ul>
@@ -94,12 +84,8 @@
 
                             </div>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent>
-                            <DropdownMenuItem v-if="this.$page.props.auth.user.role_id==2 || $page.props.auth.user.role_id===1 "><Link :href="route('proposals.index')">Coaching Requests</Link></DropdownMenuItem>
-                            <DropdownMenuItem v-if="this.$page.props.auth.user.role_id==2 || $page.props.auth.user.role_id===1 " ><Link :href="route('sessions.index')">Coaching Assignments</Link></DropdownMenuItem>
-                            <DropdownMenuItem><Link :href="route('profile.edit')">Settings</Link></DropdownMenuItem>
-                            <DropdownMenuItem><Link :href="route('profile.information')">Information</Link></DropdownMenuItem>
-                            <DropdownMenuItem v-if="this.$page.props.auth.user.role_id==2 || $page.props.auth.user.role_id===1 "><Link :href="route('calendar')">My Calendar</Link></DropdownMenuItem>
+                         <DropdownMenuContent>
+                                                     
                             <DropdownMenuItem @click="this.logout">Logout</DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>

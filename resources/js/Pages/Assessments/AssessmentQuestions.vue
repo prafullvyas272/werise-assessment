@@ -864,7 +864,7 @@ export default {
                 }).then((response) => {
                     if (response.data.status==="Success")
                         // window.location.href="/dashboard";
-                        window.location.href="/profile/information";
+                        window.location.href="/reports/assessments/introduction";
                                         
                 }).catch(error=>{
                     this.submitting=false;

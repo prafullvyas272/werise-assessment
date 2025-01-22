@@ -58,6 +58,7 @@ class User extends Authenticatable implements FilamentUser
         "data->personal_goals",
         "data->professional_certificate",
         
+        
 
     ];
 
@@ -71,7 +72,7 @@ class User extends Authenticatable implements FilamentUser
         'remember_token',
 //        'email',
         "email_verified_at",
-        "gender",
+       // "gender",
         "birthday",
         "country_id",
         "created_at",
@@ -199,4 +200,11 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->hasMany(Note::class);
     }
+    // app/Models/User.php
+
+    public function discResult()
+    {
+        return $this->hasOne(DiscResult::class, 'user', 'email');
+    }
+
 }

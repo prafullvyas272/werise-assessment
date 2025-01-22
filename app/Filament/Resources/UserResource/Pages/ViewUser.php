@@ -14,6 +14,17 @@ class ViewUser extends ViewRecord
 {
     protected static string $resource = UserResource::class;
 
+
+    protected function mutateFormDataBeforeFill(array $data): array
+    {      
+        $data['style'] = $this->record->discResult->style ?? 'N/A';
+        $data['category_result'] = $this->record->discResult->category_result ?? 'N/A';
+        // Logic to convert 'M' or 'F' to 'Male' or 'Female'
+        if (isset($data['gender'])) {
+            $data['gender'] = ($data['gender'] === 'm') ? 'Male' : (($data['gender'] === 'f') ? 'Female' : 'Unknown');
+        }
+        return $data;
+    }
     protected function getHeaderActions(): array
     {
         return [
@@ -27,4 +38,5 @@ class ViewUser extends ViewRecord
 
         ];
     }
+     
 }

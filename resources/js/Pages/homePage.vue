@@ -51,5 +51,15 @@ import { Link } from '@inertiajs/vue3';
 
     .werise-background {
         background-image: url(/images/signup_bg.jpg);
+        position: fixed; /* Ensures it stays in place while scrolling */
+        top: 0;
+        left: 0;
+        width: 100vw; /* Full viewport width */
+        height: 100vh; /* Full viewport height */
+      
+        background-size: cover; /* Ensures the image covers the entire container */
+        background-repeat: no-repeat; /* Prevents tiling of the image */
+        background-position: center; /* Centers the image */
+        z-index: -1; 
     }
 </style>

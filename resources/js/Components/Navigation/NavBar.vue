@@ -4,7 +4,7 @@
     <div class="w-full bg-gradient-to-r from-[#DDB7FF] via-[#FFD7F5] via-[#FFF8E3] to-[#FF83DF] px-10 flex flex-row fixed top-0 z-10">
         <div class="w-1/6">
             
-                <img class="w-32 h-20 mt-2" src="/images/logo.png" alt="">
+                <img class="w-32 h-20 mt-2 header-logo" src="/images/logo.png" alt="">
             
         </div>
         <div class="w-3/6" v-if="$page.props.auth.user">
@@ -154,4 +154,13 @@ export default {
 
 <style scoped>
 
+</style>
+
+<style>
+    .header-logo {
+        width: auto; /* Adjust width as needed */
+               
+    }
+
+    
 </style>

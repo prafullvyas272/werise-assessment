@@ -60,7 +60,8 @@ methods: {
             }
         });
         if(!this.isError){
-            axios.post("https://todai.blueskythinkingtesting.com/unify-assess-test/api/assessment", {
+         //   axios.post("https://todai.blueskythinkingtesting.com/unify-assess-test/api/assessment", {
+            axios.post("https://todai.blueskythinkingtesting.com/unify-test/api/assessment", {
             email: this.$page.props.auth.user.email,
             answers: this.answers
             }).then((response) => {

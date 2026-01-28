@@ -8,7 +8,6 @@
 </p>
 
 ## Node Details
-
 NPM Version: 10.5.0
 Node Version: 20.12.2
 
